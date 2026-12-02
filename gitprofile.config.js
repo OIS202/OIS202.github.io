@@ -151,6 +151,13 @@ const config = {
           ],
         },
         {
+          title: 'AccessCloud and Client API automation',
+          items: [
+            'QA on AccessCloud across visitor management, meeting notifications, wallet passes, multiple access levels per tenant, and bulk request resilience (stuck requests on startup, graceful shutdown), status visibility and duplicate prevention.',
+            'Wrote 49 Client API specs across bulk requests (list, validate, cancel, completion emails), account invitations, role assignment and revocation, self role archetypes and the errors endpoint.',
+          ],
+        },
+        {
           title: 'System tests',
           items: [
             'Initiated the system-tests suite: started with a spike and a Confluence write-up on restarting and killing services from automation, then delivered the working suite.',
@@ -227,23 +234,28 @@ const config = {
       companyLink: 'https://swiftconnect.com/',
       description: [
         {
-          title: 'Release testing',
+          title: 'Visitor Management System (VMS)',
           items: [
-            'Led release testing for the Visitor Management System (VMS): regression testing, and owned backend and end-to-end testing for a VMS release.',
-            'Led release testing for AccessCloud: ran a release backend testing thread with a test-coverage spreadsheet, a screenshot folder and a dedicated test organization, and caught tickets added late to the release.',
+            'Performed manual functional and regression testing of the Visitor Management System across backend and front end.',
+            'Wrote and maintained VMS test cases in TestRail.',
           ],
         },
         {
-          title: 'AccessCloud and Client API',
+          title: 'Release testing',
           items: [
-            'Development and QA on AccessCloud across visitor management, meeting notifications, wallet passes, multiple access levels per tenant, and bulk request resilience (stuck requests on startup, graceful shutdown), status visibility and duplicate prevention.',
-            'Wrote 49 Client API specs across bulk requests (list, validate, cancel, completion emails), account invitations, role assignment and revocation, self role archetypes and the errors endpoint.',
+            'Led release testing for VMS and AccessCloud, owning backend and end-to-end testing and release sign-off.',
+            'Ran a release backend testing thread with a test-coverage spreadsheet, a screenshot folder and a dedicated test organization, and caught tickets added late to the release.',
+          ],
+        },
+        {
+          title: 'PACS validation',
+          items: [
+            'Validated access-control (PACS) integrations end to end as part of release testing, including investigating S2 credential issues.',
           ],
         },
         {
           title: 'Other',
           items: [
-            'Investigated S2 access-control credential issues.',
             'Recorded a step-by-step bug reproduction video for a developer.',
           ],
         },
