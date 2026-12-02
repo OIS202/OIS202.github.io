@@ -112,7 +112,7 @@ export interface Social {
   /**
    * Phone
    */
-  phone?: string;
+  phone?: string | Array<string>;
 
   /**
    * Email
@@ -233,6 +233,7 @@ export interface Experience {
   from?: string;
   to?: string;
   companyLink?: string;
+  description?: Array<string>;
 }
 export interface Certifications {
   body?: string;

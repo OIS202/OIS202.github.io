@@ -2,7 +2,7 @@ import { skeleton } from '../../helpers/utils';
 import { Fragment } from 'react';
 import PropTypes from 'prop-types';
 
-const ListItem = ({ time, position, company, companyLink }) => (
+const ListItem = ({ time, position, company, companyLink, description }) => (
   <li className="mb-5 ml-4">
     <div
       className="absolute w-2 h-2 bg-base-300 rounded-full border border-base-300 mt-1.5"
@@ -15,6 +15,13 @@ const ListItem = ({ time, position, company, companyLink }) => (
         {company}
       </a>
     </div>
+    {Array.isArray(description) && description.length > 0 && (
+      <ul className="list-disc ml-4 mb-2 space-y-1 text-sm">
+        {description.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+    )}
   </li>
 );
 
@@ -72,6 +79,7 @@ const Experience = ({ experiences, loading }) => {
                         companyLink={
                           experience.companyLink ? experience.companyLink : null
                         }
+                        description={experience.description}
                       />
                     ))}
                   </Fragment>
@@ -90,6 +98,7 @@ ListItem.propTypes = {
   position: PropTypes.node,
   company: PropTypes.node,
   companyLink: PropTypes.string,
+  description: PropTypes.arrayOf(PropTypes.string),
 };
 
 Experience.propTypes = {

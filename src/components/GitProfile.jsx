@@ -258,7 +258,10 @@ GitProfile.propTypes = {
       website: PropTypes.string,
       skype: PropTypes.string,
       telegram: PropTypes.string,
-      phone: PropTypes.string,
+      phone: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.arrayOf(PropTypes.string),
+      ]),
       email: PropTypes.string,
     }),
     resume: PropTypes.shape({
@@ -279,6 +282,7 @@ GitProfile.propTypes = {
         position: PropTypes.string,
         from: PropTypes.string,
         to: PropTypes.string,
+        description: PropTypes.arrayOf(PropTypes.string),
       })
     ),
     certifications: PropTypes.arrayOf(

@@ -231,14 +231,19 @@ const Details = ({ profile, loading, social, github }) => {
                 />
               )}
 
-              {social?.phone && (
-                <ListItem
-                  icon={<RiPhoneFill />}
-                  title="Phone:"
-                  value={social.phone}
-                  link={`tel:${social.phone}`}
-                />
-              )}
+              {social?.phone &&
+                (Array.isArray(social.phone)
+                  ? social.phone
+                  : [social.phone]
+                ).map((phone, i) => (
+                  <ListItem
+                    key={`phone-${i}`}
+                    icon={<RiPhoneFill />}
+                    title="Phone:"
+                    value={phone}
+                    link={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                  />
+                ))}
               {social?.email && (
                 <ListItem
                   icon={<RiMailFill />}
