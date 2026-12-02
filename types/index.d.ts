@@ -233,7 +233,7 @@ export interface Experience {
   from?: string;
   to?: string;
   companyLink?: string;
-  description?: Array<string>;
+  description?: Array<string | { title: string; items: Array<string> }>;
 }
 export interface Certifications {
   body?: string;
@@ -246,7 +246,7 @@ export interface ExternalProjects {
   title: string;
   description: string;
   imageUrl?: string;
-  link: string;
+  link?: string;
 }
 
 export interface Education {

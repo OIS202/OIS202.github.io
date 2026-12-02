@@ -54,6 +54,8 @@ const config = {
     'Playwright',
     'Postman',
     'TestRail',
+    'k6 (learning)',
+    'Grouper',
     'SCIM 2.0',
     'Okta',
     'Microsoft Entra ID',
@@ -84,17 +86,137 @@ const config = {
       position: 'QA / Test Automation Engineer',
       from: 'June 2025',
       to: 'Present',
-      companyLink: 'https://www.swiftconnect.io',
+      companyLink: 'https://swiftconnect.com/',
       description: [
-        'Built the SCIM 2.0 QA program from the first commit: 35 Go test suites (318 of 325 tests) covering Users and Groups CRUD, PATCH, filtering, pagination, SQL injection and ETag versioning; 26 suites now gate every merge in CI.',
-        'Sole author of a live identity-provider automation harness that drives real Okta, Entra ID (Microsoft Graph) and Grouper against the SCIM service, with scheduled GitHub Actions runs and per-test Slack reports.',
-        'Built SCIM RFC 7643/7644 conformance and weekly drift-detection tooling, raising MUST-level conformance from 12/16 to 15/16.',
-        'Designed and built a SCIM load and verification simulator solo for a stakeholder demo (Go, React, Docker Compose, Postgres, NATS) in 3.5 weeks.',
-        'Wrote 206 of 512 Ginkgo specs in the Partner API functional suite (second-largest contributor, 15 of 19 endpoint areas), covering credentials, profiles, access levels, errors and webhook retry and durability.',
-        'Initiated the system-tests suite from a spike and Confluence write-up on restarting and killing services from automation, adding graceful-shutdown and outage scenarios; it has since grown to 27 specs with the team.',
-        'Led VMS end-to-end automation against a real S2 NetBox panel, building door and reader simulator helpers and getting the suite passing repeatedly in CI.',
-        'Led deployment steps and environment upgrades for 34 releases, and owned release testing and sign-off for 11 Partner API releases, including C-CURE and S2 access-control validation.',
-        'Filed 182 bugs in Jira/Linear and wrote a SCIM QA onboarding guide on Confluence used by 20 teammates.',
+        {
+          title: 'SwiftConnect at a glance (May 2024 to present)',
+          items: [
+            '118 merged pull requests across the automation, gravity-atlas and Nebula repositories.',
+            '452 Jira tickets assigned and 363 work tickets created (182 bugs, 89 tasks, 66 sub-tasks, 8 spikes, 4 epics).',
+            '318 of the 325 Go tests in the Gravity SCIM suites, and 206 of the 512 Partner API automation specs.',
+            'Onboarding documentation read 89 times by 20 teammates in the last 12 months.',
+          ],
+        },
+        {
+          title: 'Gravity SCIM QA program (Jul to Nov 2026)',
+          items: [
+            'Wrote the first SCIM commit in the gravity-atlas repository and built out 35 SCIM suites covering Users and Groups across POST, GET, PUT, PATCH, DELETE and list, plus filtering, sorting, pagination, null fields, SQL injection and meta.lastModified.',
+            'Authored 98% of the current SCIM suite code and 318 of 325 Go tests; built the shared scimroundtrip test kit (96%) and the SCIM-to-Carina end-to-end test kit (100%).',
+            'Built SCIM-to-Carina end-to-end sync coverage for user sync and group sync, plus a SCIM-to-Core reconciler for data-integrity checks.',
+            'Promoted 11 green SCIM suites into the merge gate; 26 of 35 SCIM suites are now gate-required, out of 72 gated suites overall.',
+            'Proved the SCIM CI profile was stable: three complete 18-suite runs produced an identical failure set, the gate-required set passed 28 of 28 against main, and full 18-suite runs took 349 to 384 seconds.',
+            'Added always-on validation of the sync messages SCIM publishes over NATS, property-based tests (PUT idempotency, single primary value, PATCH atomicity), versioning and ETag tests, and security and privacy checks (no personal data in logs, organization isolation, auth robustness, legacy tokens).',
+            'Fixed security-scanner findings in my own tooling, including a path-traversal issue (CWE-22).',
+          ],
+        },
+        {
+          title: 'Live identity-provider automation',
+          items: [
+            'Sole author of the live-client harness and its CI workflow, which drives real Okta, Microsoft Entra ID (via Microsoft Graph) and Grouper against Gravity SCIM, with scheduled runs and per-test Slack reports.',
+            '33 tests in the harness on main; Entra verified live and green in 14.7 seconds.',
+            'Found identity-provider-specific behaviour that fed product requirements, such as how Grouper, Okta and Entra differ when refusing group deletes, and a root-cause analysis of Okta Group Push.',
+            'Raised the Grouper CI timeout and made unfinished tests report as drift instead of passing silently.',
+            'Covered 7 identity providers: 3 live (Okta, Entra ID, Grouper) and 4 emulated by request shape (Google, OneLogin, SailPoint, Ping).',
+          ],
+        },
+        {
+          title: 'SCIM standards conformance (RFC 7643 / 7644)',
+          items: [
+            'Built a SCIM RFC conformance harness with a requirement ledger and weekly report, taking MUST-level conformance from 12/16 to 15/16 and SHOULD-level from 1/3 to 2/3 in one pull request.',
+            'Extracted 345 normative sentences from the RFCs, 245 of them server obligations, mapped to 109 clauses; a coverage audit puts 54 of 110 clauses fully covered.',
+          ],
+        },
+        {
+          title: 'SCIM drift and contract tracking',
+          items: [
+            'Sole author of the weekly scim-drift workflow and the drift classifier in the in-repo argus tool, plus contract-snapshot, wire-diff and soak harnesses.',
+          ],
+        },
+        {
+          title: 'SCIM load and verification simulator',
+          items: [
+            'Designed and built, solo, a load and verification bench for the Gravity SCIM service for a stakeholder demo, as a new way to test beyond Postman.',
+            'Generates configurable concurrent SCIM traffic from reproducible seeds, then automatically verifies HTTP results, logs (no errors or personal data) and database and Core state.',
+            'Go backend, React control panel with a live run view, and a Docker Compose stack (Postgres, NATS, mock and real Core): about 19,000 lines and 82 tests, built in about 3.5 weeks.',
+          ],
+        },
+        {
+          title: 'Partner API automation (Mar 2025 to Nov 2026)',
+          items: [
+            'Wrote 206 of the 512 specs in the Partner API functional suite (second-largest contributor), covering 15 of 19 endpoint folders; the whole suite reaches 43 of 44 operations (98%).',
+            'My areas: profiles (68 specs), credentials (30), webhooks (22 of 58), errors (17), profile systems, access-level assignment, PACS and photos.',
+            'Feature coverage includes mobile eligibility, credential ranges and max uses, access levels in API v3, bulk access-level assignment, 403/404/413 error handling, PIN numbers, redaction of sensitive fields in logs, and behaviour during a Core outage.',
+            'Webhooks: expiry, delivery retry with crash durability, duplicate rejection, multiple webhooks per organization and payload fields; also wrote the webhook receiver the tests use.',
+            'Initiated and wrote the full ACS-transactions suite (list by PACS, reader, profile and credential): 22 of 22 specs.',
+          ],
+        },
+        {
+          title: 'System tests',
+          items: [
+            'Initiated the system-tests suite: started with a spike and a Confluence write-up on restarting and killing services from automation, then delivered the working suite.',
+            'Added graceful-shutdown (SIGINT) tests and later Partner API durability and outage scenarios; the suite has since grown to 27 specs with the wider team.',
+          ],
+        },
+        {
+          title: 'SCIM (EPI / Nebula) automation',
+          items: [
+            'Wrote 69 specs, about 22.5% of the current code: users and groups for add, edit, patch, browse and delete, Azure mode, SQL injection, case sensitivity, backward compatibility, forced-modify resync, custom fields and cost centers, request validation and replica migration.',
+            'Did a large test-suite clean-up and refactor; on the clean-up branch, removed a net 48 time.Sleep calls, including replacing 10 repeated config-apply sleeps with a single helper.',
+          ],
+        },
+        {
+          title: 'VMS end-to-end automation against a real S2 NetBox panel (Oct to Nov 2026)',
+          items: [
+            'Top author by line share (72%) of the VMS end-to-end scenario code.',
+            'Built S2 NetBox and door and reader simulator helpers, QR-credential setup and translation checks between S2 and the unified format, moved the suite to a new test building, and got it passing repeatedly both locally and in CI.',
+            'Coordinated CI runner network and database access with the infrastructure team, and broke the work into right-sized QA tickets, including spikes on webhook log reading and webhook resilience.',
+          ],
+        },
+        {
+          title: 'Release testing and deployments',
+          items: [
+            'Led deployment steps for 34 releases, keeping the deployment-steps pages on Confluence up to date and reminding developers to label release-impacting tickets and add their deployment steps.',
+            'Ran environment upgrades for the QA, Prelude and Snowball environments, with service-by-service commit pins.',
+            'Owned release testing and sign-off for 11 Partner API releases, including running one release end to end and triaging Partner API functional-run failures.',
+            'Signed off backend and end-to-end testing for Access Management releases on both S2 and C-CURE.',
+            'Recruited a QA from another squad to help with release testing.',
+          ],
+        },
+        {
+          title: 'Access-control (PACS) validation: C-CURE and S2',
+          items: [
+            'C-CURE: set up and validated an EPI replica on QA with a C-CURE access-control system, confirming profiles synced to both the ACS and the partition tables; validated system and credential endpoints and webhooks for C-CURE-backed systems; included C-CURE in release end-to-end sign-offs.',
+            'S2: found that S2 sending an empty activate time overwrote credential data; investigated Wavelynx-on-Lenel-S2 max-uses issues; validated S2 credential-deletion sync and found a missing pacs_id and an attribute gap in the system API; found a QR credential not deactivated in S2; built automated NetBox and door-simulator swipe checks.',
+          ],
+        },
+        {
+          title: 'Bug finding and board management',
+          items: [
+            '148 bugs currently assigned across ACCESS, DEX, INTNP and Gravity, and 182 bugs created.',
+            'Examples: Okta PUT with empty members, Entra deactivation, 6 SCIM bugs filed against Nebula, and a batch code review of the SCIM service covering race conditions, swallowed errors and SQL-injection risks.',
+            'Filed about 30 SCIM spec-compliance bugs in one pass, about 15 concurrency and security bugs, and planned 14 Partner API automation tickets in one session.',
+            'Created epics for SCIM automation coverage and SCIM Gravity bugs; cleaned up the SCIM board, proposed a DEX board clean-up before release testing, and added a needs-discussion label and Linear views so discussion items surface in the SOS meeting.',
+            'Compared dev and QA API latency with and without concurrency and posted a results table.',
+          ],
+        },
+        {
+          title: 'Knowledge sharing',
+          items: [
+            'Wrote an 8-page SCIM QA onboarding set on Confluence: What is SCIM?, Local Setup, Sourcing Out to Core (entity_field_map), Reader Tool, Definition of Done, Running the Functional Tests, Using Claude for Automation, and Getting Started.',
+            'The onboarding set reached 89 views from 20 teammates in the last 12 months; the Reader Tool page alone reached 12 people.',
+            'Wrote the onboarding tickets for SCIM, Partner API QA and the SCIM team QA onboarding doc; organised an Atlas walkthrough for all QAs and proposed a dedicated Gravity QA channel.',
+            'Mentored a junior QA through payload debugging and merge readiness.',
+          ],
+        },
+        {
+          title: 'Other',
+          items: [
+            'Enabled test environments on the Nebula platform with 4 merged pull requests: turned on SCIM replica_migration and granted the Partner API service the permissions its new features needed; reviewed a peer\'s bootstrap pull request.',
+            'Coordinated demos and retros for two squads.',
+            'Started learning performance testing with k6 to apply to Gravity SCIM.',
+            'Raised product-requirement questions on mobile eligibility and a JWKS proof of concept with the Gravity engineering group.',
+          ],
+        },
       ],
     },
     {
@@ -102,10 +224,29 @@ const config = {
       position: 'QA Intern',
       from: 'May 2024',
       to: 'May 2025',
-      companyLink: 'https://www.swiftconnect.io',
+      companyLink: 'https://swiftconnect.com/',
       description: [
-        'Led release testing for the Visitor Management System and AccessCloud, running backend and end-to-end testing and sign-off across visitor management, wallet passes, access levels and bulk requests.',
-        'Wrote Go (Ginkgo/Gomega) automation for the Client API and SCIM service, including bulk requests, invitations, role assignment, user and group sync, and SQL-injection checks.',
+        {
+          title: 'Release testing',
+          items: [
+            'Led release testing for the Visitor Management System (VMS): regression testing, and owned backend and end-to-end testing for a VMS release.',
+            'Led release testing for AccessCloud: ran a release backend testing thread with a test-coverage spreadsheet, a screenshot folder and a dedicated test organization, and caught tickets added late to the release.',
+          ],
+        },
+        {
+          title: 'AccessCloud and Client API',
+          items: [
+            'Development and QA on AccessCloud across visitor management, meeting notifications, wallet passes, multiple access levels per tenant, and bulk request resilience (stuck requests on startup, graceful shutdown), status visibility and duplicate prevention.',
+            'Wrote 49 Client API specs across bulk requests (list, validate, cancel, completion emails), account invitations, role assignment and revocation, self role archetypes and the errors endpoint.',
+          ],
+        },
+        {
+          title: 'Other',
+          items: [
+            'Investigated S2 access-control credential issues.',
+            'Recorded a step-by-step bug reproduction video for a developer.',
+          ],
+        },
       ],
     },
     {
@@ -115,6 +256,7 @@ const config = {
       to: 'June 2024',
       description: [
         'Generated qualified leads through direct outreach, consistently meeting or exceeding weekly targets.',
+        'Engaged potential clients by clearly communicating service value and securing appointments.',
       ],
     },
     {
@@ -125,8 +267,9 @@ const config = {
       companyLink: 'https://brp.com',
       description: [
         'Handled data privacy requests for the Data Privacy Office using Snowflake and Salesforce.',
-        'Built SQL rule-based data quality monitors in Monte Carlo and email automations in Google Apps Script.',
+        'Built email triggers in Google Apps Script to improve team efficiency.',
         'Worked with the Data and Analytics team to deploy and integrate Collibra for data governance.',
+        'Built SQL rule-based data quality monitors in Monte Carlo.',
       ],
     },
   ],
@@ -174,14 +317,12 @@ const config = {
       description:
         'Employing Express.js for the backend and crafting a frontend with Embedded JavaScript, HTML, and CSS. Utilized MongoDB and implemented Joi Schemas to establish robust form validation and data storage. Designed and implemented a robust authorization and authentication framework leveraging Passport.js to enhance system security and user authentication processes.',
       imageUrl: '',
-      link: '',
     },
     {
       title: 'Warzone',
       description:
         'Leveraged pointers and employed STL containers, including vectors, to implement diverse game features such as maps, orders, and commands. Applied an MVC design pattern to systematically separate concerns and modularize autonomous code components. Utilized inheritance to promote code reusability and enhance specificity in design implementation.',
       imageUrl: '',
-      link: 'https://github.com/Ahmad-Elmahallawy/Warzone-Game',
     },
   ],
   // Display blog posts from your medium or dev account. (Optional)

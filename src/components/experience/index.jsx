@@ -2,28 +2,52 @@ import { skeleton } from '../../helpers/utils';
 import { Fragment } from 'react';
 import PropTypes from 'prop-types';
 
-const ListItem = ({ time, position, company, companyLink, description }) => (
-  <li className="mb-5 ml-4">
-    <div
-      className="absolute w-2 h-2 bg-base-300 rounded-full border border-base-300 mt-1.5"
-      style={{ left: '-4.5px' }}
-    ></div>
-    <div className="my-0.5 text-xs">{time}</div>
-    <h3 className="font-semibold">{position}</h3>
-    <div className="mb-4 font-normal">
-      <a href={companyLink} target="_blank" rel="noreferrer">
-        {company}
-      </a>
-    </div>
-    {Array.isArray(description) && description.length > 0 && (
-      <ul className="list-disc ml-4 mb-2 space-y-1 text-sm">
-        {description.map((item, i) => (
-          <li key={i}>{item}</li>
-        ))}
-      </ul>
-    )}
-  </li>
+const Bullets = ({ items }) => (
+  <ul className="list-disc ml-5 mb-2 space-y-1 text-sm">
+    {items.map((item, i) => (
+      <li key={i}>{item}</li>
+    ))}
+  </ul>
 );
+
+Bullets.propTypes = {
+  items: PropTypes.arrayOf(PropTypes.string).isRequired,
+};
+
+const ListItem = ({ time, position, company, companyLink, description }) => {
+  const plain = (description || []).filter((d) => typeof d === 'string');
+  const groups = (description || []).filter(
+    (d) => d && typeof d === 'object' && Array.isArray(d.items)
+  );
+  return (
+    <li className="mb-6 ml-4">
+      <div
+        className="absolute w-2 h-2 bg-base-300 rounded-full border border-base-300 mt-1.5"
+        style={{ left: '-4.5px' }}
+      ></div>
+      <div className="my-0.5 text-xs">{time}</div>
+      <h3 className="font-semibold">{position}</h3>
+      <div className="mb-3 font-normal">
+        {companyLink ? (
+          <a href={companyLink} target="_blank" rel="noreferrer">
+            {company}
+          </a>
+        ) : (
+          <span>{company}</span>
+        )}
+      </div>
+      {plain.length > 0 && <Bullets items={plain} />}
+      {groups.map((group, i) => (
+        <div key={i} className="mb-3">
+          <h4 className="font-semibold text-sm mb-1 opacity-90">
+            {group.title}
+          </h4>
+          <Bullets items={group.items} />
+        </div>
+      ))}
+    </li>
+  );
+};
 
 const Experience = ({ experiences, loading }) => {
   const renderSkeleton = () => {
@@ -98,7 +122,15 @@ ListItem.propTypes = {
   position: PropTypes.node,
   company: PropTypes.node,
   companyLink: PropTypes.string,
-  description: PropTypes.arrayOf(PropTypes.string),
+  description: PropTypes.arrayOf(
+    PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.shape({
+        title: PropTypes.string,
+        items: PropTypes.arrayOf(PropTypes.string),
+      }),
+    ])
+  ),
 };
 
 Experience.propTypes = {

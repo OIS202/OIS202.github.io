@@ -181,10 +181,6 @@ const GitProfile = ({ config }) => {
                         loading={loading}
                         skills={sanitizedConfig.skills}
                       />
-                      <Experience
-                        loading={loading}
-                        experiences={sanitizedConfig.experiences}
-                      />
                       <Education
                         loading={loading}
                         education={sanitizedConfig.education}
@@ -197,6 +193,10 @@ const GitProfile = ({ config }) => {
                   </div>
                   <div className="lg:col-span-2 col-span-1">
                     <div className="grid grid-cols-1 gap-6">
+                      <Experience
+                        loading={loading}
+                        experiences={sanitizedConfig.experiences}
+                      />
                       <Project
                         repo={repo}
                         loading={loading}
@@ -272,7 +272,7 @@ GitProfile.propTypes = {
       PropTypes.shape({
         title: PropTypes.string.isRequired,
         description: PropTypes.string.isRequired,
-        link: PropTypes.string.isRequired,
+        link: PropTypes.string,
         imageUrl: PropTypes.string,
       })
     ),
@@ -282,7 +282,7 @@ GitProfile.propTypes = {
         position: PropTypes.string,
         from: PropTypes.string,
         to: PropTypes.string,
-        description: PropTypes.arrayOf(PropTypes.string),
+        description: PropTypes.array,
       })
     ),
     certifications: PropTypes.arrayOf(
